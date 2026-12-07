@@ -1,0 +1,246 @@
+/* ---------- 1. Variabel warna (mode terang) ---------- */
+:root {
+  --bg: #f1f6f7;
+  --surface: #ffffff;
+  --ink: #0d2a33;
+  --mute: #51707a;
+  --line: #d3e1e5;
+  --acc: #0b7a86;
+  --warn: #b4530a;
+  --pt: #0b7a86;   /* titik data */
+  --ln: #d9480f;   /* garis regresi */
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- 2. Mode gelap (otomatis mengikuti perangkat) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1c22;
+    --surface: #12292f;
+    --ink: #e6f2f4;
+    --mute: #93b0b8;
+    --line: #244148;
+    --acc: #4cc3cf;
+    --warn: #f0a35e;
+    --pt: #4cc3cf;
+    --ln: #ff8a5c;
+  }
+}
+
+/* Mode gelap manual: <html data-theme="dark"> */
+:root[data-theme="dark"] {
+  --bg: #0b1c22;
+  --surface: #12292f;
+  --ink: #e6f2f4;
+  --mute: #93b0b8;
+  --line: #244148;
+  --acc: #4cc3cf;
+  --warn: #f0a35e;
+  --pt: #4cc3cf;
+  --ln: #ff8a5c;
+}
+
+/* ---------- 3. Dasar ---------- */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------- 4. Judul dan teks ---------- */
+h1 {
+  margin: 0 0 6px;
+  font: 700 clamp(1.5rem, 4vw, 2.1rem) / 1.2 Georgia, "Times New Roman", serif;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font: 700 1.15rem / 1.3 Georgia, serif;
+}
+
+p.sub {
+  max-width: 62ch;
+  margin: 0 0 20px;
+  color: var(--mute);
+}
+
+.note {
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* ---------- 5. Tata letak ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+section {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* ---------- 6. Model dan hasil prediksi ---------- */
+.eq {
+  color: var(--acc);
+  font: 600 1.25rem / 1.4 Georgia, serif;
+}
+
+.result {
+  margin: 14px 0 4px;
+  font: 700 2.2rem / 1.1 Georgia, serif;
+}
+
+/* ---------- 7. Form dan tombol ---------- */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="number"] {
+  width: 96px;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+
+input[type="range"] {
+  flex: 1;
+  min-width: 160px;
+  accent-color: var(--acc);
+}
+
+button {
+  padding: 6px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--acc);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* ---------- 8. Grafik dan legenda ---------- */
+canvas {
+  display: block;
+  width: 100%;
+  height: 340px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+
+/* ---------- 9. Tabel evaluasi dan tabel data ---------- */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  color: var(--mute);
+  font-weight: 600;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 0;
+}
+
+dt {
+  color: var(--mute);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
