@@ -1,55 +1,84 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulasi Prediksi Hasil Tangkapan Ikan</title>
-<link rel="stylesheet" href="index.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulasi Prediksi Hasil Tangkapan Ikan</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main>
-<h1>Simulasi Prediksi Hasil Tangkapan Ikan</h1>
-<p class="sub">Simple Linear Regression (OLS) dari jumlah trip per bulan ke hasil tangkapan. Data simulasi 12 bulan, Kelompok B Kecerdasan Buatan. Semua angka dihitung langsung di halaman ini.</p>
+  <main>
 
-<section>
-<h2>Model hasil pelatihan</h2>
-<div class="eq" id="eq"></div>
-<p class="note" id="eqnote"></p>
-</section>
+    <!-- ===== Judul ===== -->
+    <h1>Simulasi Prediksi Hasil Tangkapan Ikan</h1>
+    <p class="sub">
+      Simple Linear Regression (OLS) dari jumlah trip per bulan ke hasil tangkapan.
+      Data simulasi 12 bulan, Kelompok B Kecerdasan Buatan.
+      Semua angka dihitung langsung di halaman ini.
+    </p>
 
-<div class="grid">
-<section>
-<h2>Prediksi tangkapan</h2>
-<label for="xin">Jumlah trip per bulan</label>
-<div class="row">
-<input type="number" id="xin" min="1" max="80" step="1" value="30" inputmode="numeric">
-<input type="range" id="xr" min="1" max="60" step="1" value="30" aria-label="Geser jumlah trip">
-</div>
-<div class="row" style="margin-top:10px" id="quick"></div>
-<div class="result" id="yout"></div>
-<div class="note" id="calc"></div>
-<div class="note" id="range"></div>
-<div class="note warn" id="warn" role="status"></div>
-</section>
+    <!-- ===== Persamaan model ===== -->
+    <section>
+      <h2>Model hasil pelatihan</h2>
+      <div class="eq" id="eq"></div>
+      <p class="note" id="eqnote"></p>
+    </section>
 
-<section>
-<h2>Evaluasi model</h2>
-<dl id="metrics"></dl>
-</section>
-</div>
+    <!-- ===== Prediksi dan evaluasi (2 kolom) ===== -->
+    <div class="grid">
 
-<section>
-<h2>Diagram sebar dan garis regresi</h2>
-<canvas id="cv" role="img" aria-label="Diagram sebar trip terhadap hasil tangkapan dengan garis regresi"></canvas>
-<div class="legend"><span><i style="background:var(--pt)"></i>Data aktual</span><span><i style="background:var(--ln)"></i>Garis regresi (putus-putus di luar rentang data)</span><span><i style="background:var(--ink)"></i>Prediksi Anda</span></div>
-</section>
+      <!-- Input dan hasil prediksi -->
+      <section>
+        <h2>Prediksi tangkapan</h2>
 
-<section>
-<h2>Data, prediksi, dan galat</h2>
-<div class="scroll"><table id="tbl"></table></div>
-</section>
-</main>
+        <label for="xin">Jumlah trip per bulan</label>
+        <div class="row">
+          <input type="number" id="xin" min="1" max="80" step="1" value="30" inputmode="numeric">
+          <input type="range" id="xr" min="1" max="60" step="1" value="30" aria-label="Geser jumlah trip">
+        </div>
 
-<script src="index.js"></script>
+        <div class="row" style="margin-top: 10px;" id="quick"></div>
+
+        <div class="result" id="yout"></div>
+        <div class="note" id="calc"></div>
+        <div class="note" id="range"></div>
+        <div class="note warn" id="warn" role="status"></div>
+      </section>
+
+      <!-- Metrik evaluasi -->
+      <section>
+        <h2>Evaluasi model</h2>
+        <dl id="metrics"></dl>
+      </section>
+
+    </div>
+
+    <!-- ===== Diagram sebar ===== -->
+    <section>
+      <h2>Diagram sebar dan garis regresi</h2>
+      <canvas id="cv" role="img"
+              aria-label="Diagram sebar trip terhadap hasil tangkapan dengan garis regresi"></canvas>
+
+      <div class="legend">
+        <span><i style="background: var(--pt);"></i>Data aktual</span>
+        <span><i style="background: var(--ln);"></i>Garis regresi (putus-putus di luar rentang data)</span>
+        <span><i style="background: var(--ink);"></i>Prediksi Anda</span>
+      </div>
+    </section>
+
+    <!-- ===== Tabel data, prediksi, dan galat ===== -->
+    <section>
+      <h2>Data, prediksi, dan galat</h2>
+      <div class="scroll">
+        <table id="tbl"></table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
+
 </html>
